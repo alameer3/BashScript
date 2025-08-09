@@ -1,4 +1,4 @@
-modules = ["bash"]
+modules = ["bash", "nix", "python-3.11", "nodejs-20"]
 [agent]
 expertMode = true
 
@@ -21,6 +21,10 @@ args = "Virtual Desktop Setup"
 task = "workflow.run"
 args = "virtual_desktop_setup"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Virtual Desktop"
+
 [[workflows.workflow]]
 name = "Virtual Desktop Setup"
 author = "agent"
@@ -30,9 +34,6 @@ task = "shell.exec"
 args = "chmod +x setup-desktop.sh start-services.sh start.sh && ./setup-desktop.sh"
 waitForPort = 5000
 
-[workflows.workflow.metadata]
-outputType = "webview"
-
 [[workflows.workflow]]
 name = "virtual_desktop_setup"
 author = "agent"
@@ -40,3 +41,15 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "chmod +x setup-desktop.sh && ./setup-desktop.sh"
+
+[[workflows.workflow]]
+name = "Virtual Desktop"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node server.js"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
