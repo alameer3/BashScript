@@ -1,0 +1,42 @@
+modules = ["bash"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Virtual Desktop Setup"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "virtual_desktop_setup"
+
+[[workflows.workflow]]
+name = "Virtual Desktop Setup"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "chmod +x setup-desktop.sh start-services.sh start.sh && ./setup-desktop.sh"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow]]
+name = "virtual_desktop_setup"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "chmod +x setup-desktop.sh && ./setup-desktop.sh"

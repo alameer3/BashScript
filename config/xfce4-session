@@ -1,0 +1,33 @@
+# تكوين جلسة XFCE4
+# XFCE4 session configuration
+
+[Failsafe Session]
+Count=5
+Client0_Command=xfwm4
+Client0_Priority=15
+Client1_Command=xfce4-panel
+Client1_Priority=25
+Client2_Command=xfdesktop
+Client2_Priority=35
+Client3_Command=xfce4-settings-manager
+Client3_Priority=45
+Client4_Command=thunar --daemon
+Client4_Priority=55
+
+[Session: Default]
+Count=5
+Client0_Command=xfwm4
+Client0_RestartCommand=xfwm4
+Client0_Priority=15
+Client1_Command=xfce4-panel
+Client1_RestartCommand=xfce4-panel
+Client1_Priority=25
+Client2_Command=xfdesktop
+Client2_RestartCommand=xfdesktop
+Client2_Priority=35
+Client3_Command=xfce4-settings-manager
+Client3_RestartCommand=xfce4-settings-manager
+Client3_Priority=45
+Client4_Command=thunar --daemon
+Client4_RestartCommand=thunar --daemon
+Client4_Priority=55
