@@ -4,6 +4,7 @@ expertMode = true
 
 [nix]
 channel = "stable-25_05"
+packages = ["netcat", "socat"]
 
 [workflows]
 runButton = "Project"
@@ -20,6 +21,10 @@ args = "Virtual Desktop Setup"
 [[workflows.workflow.tasks]]
 task = "workflow.run"
 args = "virtual_desktop_setup"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Virtual Desktop"
 
 [[workflows.workflow]]
 name = "Virtual Desktop Setup"
@@ -40,3 +45,19 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "chmod +x setup-desktop.sh && ./setup-desktop.sh"
+
+[[workflows.workflow]]
+name = "Virtual Desktop"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "./final_server.sh"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
